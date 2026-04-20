@@ -1,0 +1,48 @@
+scenarios:
+  - domain: receipt
+    description: "User photographs a receipt from a restaurant, grocery store, or cafe"
+    typical_tools: [extract_receipt, split_bill]
+    complexity_distribution: {simple: 0.4, medium: 0.4, complex: 0.2}
+
+  - domain: product
+    description: "User photographs a product to compare prices or find alternatives"
+    typical_tools: [find_product_price]
+    complexity_distribution: {simple: 0.5, medium: 0.3, complex: 0.2}
+
+  - domain: ui_screenshot
+    description: "User screenshots an app or webpage to ask about a specific element"
+    typical_tools: [explain_ui_element, summarize_screen]
+    complexity_distribution: {simple: 0.3, medium: 0.5, complex: 0.2}
+
+  - domain: mixed
+    description: "Ambiguous or multi-tool queries spanning categories"
+    typical_tools: [summarize_screen, explain_ui_element, find_product_price]
+    complexity_distribution: {simple: 0.2, medium: 0.4, complex: 0.4}
+
+generation:
+  num_synthetic_queries: 100
+  queries_per_scenario:
+    receipt: 30
+    product: 25
+    ui_screenshot: 30
+    mixed: 15
+  model: gpt-4o-mini
+  temperature: 0.9
+  seed: 42
+
+evaluation:
+  agent_model: gpt-4o-mini
+  judge_model: gpt-4o-mini
+  holdout_size: 10
+
+ab_test:
+  num_bootstrap: 1000
+  confidence_level: 0.95
+
+embeddings:
+  model: text-embedding-3-small
+  batch_size: 50
+
+statistics:
+  mmd_permutations: 1000
+  random_seed: 42
